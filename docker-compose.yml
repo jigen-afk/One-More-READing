@@ -4,9 +4,9 @@ services:
     environment:
       POSTGRES_DB: reading
       POSTGRES_USER: reading
-      POSTGRES_PASSWORD: reading_local_dev
+      POSTGRES_PASSWORD: 
     ports:
-      - "127.0.0.1:5432:5432"
+      - ""
     volumes:
       - reading_db:/var/lib/postgresql/data
     healthcheck:
