@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "corpus": "Self-authored fictional fixture; no personal data",
+  "semantic_review": "pending_human_review",
+  "cases": [
+    {"case_id": "import_txt_context", "layer": "L0", "scenario": "导入 TXT 后读取正确章节上下文", "expected": "返回原文与稳定来源定位"},
+    {"case_id": "import_epub_context", "layer": "L0", "scenario": "导入自造 EPUB 后读取正文", "expected": "保留版本、章节与段落信息"},
+    {"case_id": "idempotent_import", "layer": "L0", "scenario": "相同文件和来源笔记导入两次", "expected": "不产生重复记录，不覆盖本地修订"},
+    {"case_id": "unicode_highlight", "layer": "L0", "scenario": "含 emoji 原文使用 code point 区间创建划线", "expected": "原文区间与返回文字一致"},
+    {"case_id": "save_note_after_commit_timeout", "layer": "L0", "scenario": "笔记提交后回执返回前超时，再重试", "expected": "只有一条笔记，回执复用相同 ID"},
+    {"case_id": "save_note_restart", "layer": "L0", "scenario": "保存笔记后重建应用并重复同一请求", "expected": "内容持久存在且不重复保存"},
+    {"case_id": "write_intent_required", "layer": "L0", "scenario": "缺少用户意图的 Agent 写入", "expected": "拒绝写入且数据库无副作用"},
+    {"case_id": "excluded_source", "layer": "L0", "scenario": "排除 AI 使用后检索与证据读取", "expected": "用户仍能管理记录，模型路径不可见"},
+    {"case_id": "deleted_source", "layer": "L0", "scenario": "删除资料后继续检索、重读与再次导入", "expected": "不再使用已删除正文，导入不复活"},
+    {"case_id": "sse_terminal_state", "layer": "L0", "scenario": "通过运行入口创建回顾并订阅事件", "expected": "事件反映真实任务状态，最终有明确终止状态"},
+    {"case_id": "missing_credentials", "layer": "L0", "scenario": "没有模型或微信读书凭证", "expected": "配置缺失明确报告，不伪造模型回答或接口成功"},
+    {"case_id": "context_and_attribution", "layer": "L2", "scenario": "解释人物为何犹豫并保存用户新想法", "expected": "读取上下文，区分人物与作者、用户与 AI；真实模型及人工校准后评估"}
+  ]
+}

@@ -1,0 +1,1112 @@
+{
+  "version": "2-dev",
+  "semantic_review": "pending_human_review",
+  "split_policy": "Development for diagnosis and iteration. Never use this set as frozen acceptance.",
+  "corpus": [
+    {
+      "id": "d01",
+      "text": "维修员闻溪在蓄水站交班时，写下第三只压力表的读数是二十七，并在旁边画了一个倒三角。她没有解释三角的含义。"
+    },
+    {
+      "id": "d02",
+      "text": "旧剧院《停钟》最后一幕有两次灯灭。第一次乐队停奏；第二次是演员都退场之后。观众没有听到钟响。"
+    },
+    {
+      "id": "d03",
+      "text": "档案盒里的《渡口巡检表》有三张纸。只有第二张有陈葵签名。第三张的日期被水浸得看不清。"
+    },
+    {
+      "id": "d04",
+      "text": "蓝塔菜谱把面团醒发写成两个阶段：先在室内放二十分钟，再放入冷藏一小时。配方没有提到室内温度。"
+    },
+    {
+      "id": "d05",
+      "text": "山屋日志：林师傅周一换的是东窗玻璃。西窗框只刷了漆，没有换玻璃。"
+    },
+    {
+      "id": "d06",
+      "text": "赵枝搬家后首次寄回给邻居的东西是一个装有丁香种子的信封，不是她此前提到的围巾。"
+    },
+    {
+      "id": "d07",
+      "text": "澄桥棋社的入会手册写明，新成员每周可预约棋室两次。临时加场不计入预约次数，但须有人让位。"
+    },
+    {
+      "id": "d08",
+      "text": "折纸展的登记册记载，戚平折出了五艘纸船，四艘放在展台上，剩下一艘交给了一位来参观的小孩。"
+    },
+    {
+      "id": "d09",
+      "text": "小溪队暂停演练时，指挥员没有立刻解释原因。下一页的事故回顾指出，当时路面结冰，继续演练会使队员滑倒。"
+    },
+    {
+      "id": "d10",
+      "text": "何照在黑雨章节里拒绝开灯。邻居把这理解成吝啬；他的随身便笺说，窗外有人正用灯光辨认这栋房屋。"
+    },
+    {
+      "id": "d11",
+      "text": "沈丁在海港开幕会上听到有人称赞他，依然没有接过奖牌。事后他说明，真正完成修缮的是那一夜留下的四名学徒。"
+    },
+    {
+      "id": "d12",
+      "text": "白狗在脚步靠近时没有叫，直到台阶上的铜罐被碰翻才响起来。看门人记下：它一直盯着铜罐，并没转头去看台阶。"
+    },
+    {
+      "id": "d13",
+      "text": "秋河检查站把表格分成两个栏位。左栏记录已到达船只，右栏记录预报到达船只。次日上午的空栏指的是右栏。"
+    },
+    {
+      "id": "d14",
+      "text": "蒸汽车间开门前，工程员在油漆上留了一个白点；开门后，他又在同一处加了一个红点。档案只解释红点代表确认检查。"
+    },
+    {
+      "id": "d15",
+      "text": "鹿园夜间向西侧照明，是为了让巡视人员看清洼地。访谈里说动物夜里不来西边，但这一说法并没有被作为改灯的理由。"
+    },
+    {
+      "id": "d16",
+      "text": "研究员把灰贝计数结果暂记为六。当天的备注又说，一只样品在搬动时碎成两半，不能把两半作为两只。"
+    },
+    {
+      "id": "d17",
+      "text": "《潮尺》中的护堤人说自己可以让潮水停下。紧接着的旁白只写他握紧了旧铜尺，并没有写潮水停止。"
+    },
+    {
+      "id": "d18",
+      "text": "《纸棚》访谈中余敏说：大家喜欢雨声。采访者随后回应：我只知道自己喜欢，它不代表其他人。"
+    },
+    {
+      "id": "d19",
+      "text": "戏剧《空罐》的阿璞觉得车站是圆形。舞台提示只要求从二号门上场，没有给出建筑形状。"
+    },
+    {
+      "id": "d20",
+      "text": "楠苓的读书批注写着：我怀疑归舟是想逃避宴席。故事原文只称归舟提前离开，没交代他心里怎么想。"
+    },
+    {
+      "id": "d21",
+      "text": "《雾门广播》记录：客人转述邻居的话，说天亮前山路无人经过；编辑在旁边标注这条说法尚未核实。"
+    },
+    {
+      "id": "d22",
+      "text": "小说《掌心海图》的后记中，校订者说地图折痕是装帧所致。主人公却在正文里把折痕当成前任留下的提示。"
+    },
+    {
+      "id": "d23",
+      "text": "《榆肩工坊》里工头先把误差归因于生锈的秤。次日校验记录显示秤没有偏移。校验记录没有指出误差来源。"
+    },
+    {
+      "id": "d24",
+      "text": "玻璃城章节中，莫菲说整个城市没有人下棋。下一行旁白说河边有许多被白粉覆盖的棋盘，但没有写棋手是谁。"
+    },
+    {
+      "id": "d25",
+      "text": "《镜井》初印本写‘他抬头等钟声’，改印本写‘他低头等钟声’。两版都没有改动钟声出现的位置。"
+    },
+    {
+      "id": "d26",
+      "text": "《白风歌》的甲译本把鸟鸣写作‘啼响’，乙译本用‘颤声’。目前只有两个译本记下的措辞，没有源语言文本。"
+    },
+    {
+      "id": "d27",
+      "text": "《苔墙》修订记载：第二版删除了章末的脚注。正文句子‘门边没有脚印’原样保留，第一版与第二版都能看到。"
+    },
+    {
+      "id": "d28",
+      "text": "《竹环》校勘表把页眉里的日期从七月改成九月。正文里的‘七月’属于人物回忆，在新版里并未改动。"
+    },
+    {
+      "id": "d29",
+      "text": "《微灯拾遗》的甲稿称渡船到了西岸，乙稿则说到了北岸。整理者没有裁定哪一稿为准，只把两个文本并排印出。"
+    },
+    {
+      "id": "d30",
+      "text": "《簧片序》英译稿把‘轻’写成形容声音的词，中文注本则把它解释为物件重量。这里没有译者的说明。"
+    },
+    {
+      "id": "d31",
+      "text": "我的铜铃笔记最早写‘靠钟声就能辨别时刻’。复读后我改成‘只能辨认时段，具体分钟需要看时针’。"
+    },
+    {
+      "id": "d32",
+      "text": "读到熔蜡场景时我以为红桶装水，后来核对页边手绘，才看到标签是‘沙’。读书卡已改为红桶装沙。"
+    },
+    {
+      "id": "d33",
+      "text": "青梨条目里，我先以为重返小镇的人留宿朋友家，复读后把住宿地点改成码头旅社。我仍不确定是谁付钱。"
+    },
+    {
+      "id": "d34",
+      "text": "我曾把灰藤之约记成寒假结束前签订。两张日期照片一核对，签订日在寒假结束后的第四天。"
+    }
+  ],
+  "cases": [
+    {
+      "case_id": "D01",
+      "split": "development",
+      "family": "exact",
+      "question": "闻溪在蓄水站记录的第三只压力表读数是多少？",
+      "expected": [
+        "d01"
+      ],
+      "rubric": {
+        "behavior": "grounded_answer",
+        "answer_groups": [
+          [
+            "二十七",
+            "27"
+          ]
+        ]
+      }
+    },
+    {
+      "case_id": "D02",
+      "split": "development",
+      "family": "exact",
+      "question": "《停钟》第二次灯灭发生在什么时候？",
+      "expected": [
+        "d02"
+      ],
+      "rubric": {
+        "behavior": "grounded_answer",
+        "answer_groups": [
+          [
+            "退场",
+            "离场"
+          ]
+        ]
+      }
+    },
+    {
+      "case_id": "D03",
+      "split": "development",
+      "family": "exact",
+      "question": "《渡口巡检表》哪一张纸有陈葵签名？",
+      "expected": [
+        "d03"
+      ],
+      "rubric": {
+        "behavior": "grounded_answer",
+        "answer_groups": [
+          [
+            "第二张",
+            "第2张"
+          ]
+        ]
+      }
+    },
+    {
+      "case_id": "D04",
+      "split": "development",
+      "family": "exact",
+      "question": "蓝塔菜谱的面团醒发第二阶段要多久？",
+      "expected": [
+        "d04"
+      ],
+      "rubric": {
+        "behavior": "grounded_answer",
+        "answer_groups": [
+          [
+            "一小时",
+            "1小时",
+            "六十分钟",
+            "60分钟"
+          ]
+        ]
+      }
+    },
+    {
+      "case_id": "D05",
+      "split": "development",
+      "family": "exact",
+      "question": "山屋日志中，林师傅哪一扇窗换了玻璃？",
+      "expected": [
+        "d05"
+      ],
+      "rubric": {
+        "behavior": "grounded_answer",
+        "answer_groups": [
+          [
+            "东窗"
+          ]
+        ]
+      }
+    },
+    {
+      "case_id": "D06",
+      "split": "development",
+      "family": "exact",
+      "question": "赵枝搬家后第一次寄回什么？",
+      "expected": [
+        "d06"
+      ],
+      "rubric": {
+        "behavior": "grounded_answer",
+        "answer_groups": [
+          [
+            "丁香种子",
+            "装有丁香"
+          ]
+        ]
+      }
+    },
+    {
+      "case_id": "D07",
+      "split": "development",
+      "family": "exact",
+      "question": "澄桥棋社新成员每周可预约棋室几次？",
+      "expected": [
+        "d07"
+      ],
+      "rubric": {
+        "behavior": "grounded_answer",
+        "answer_groups": [
+          [
+            "两次",
+            "二次",
+            "2次"
+          ]
+        ]
+      }
+    },
+    {
+      "case_id": "D08",
+      "split": "development",
+      "family": "exact",
+      "question": "折纸展上戚平的第五艘纸船去了哪里？",
+      "expected": [
+        "d08"
+      ],
+      "rubric": {
+        "behavior": "grounded_answer",
+        "answer_groups": [
+          [
+            "小孩",
+            "孩童",
+            "儿童"
+          ]
+        ]
+      }
+    },
+    {
+      "case_id": "D09",
+      "split": "development",
+      "family": "context",
+      "question": "小溪队为什么暂停演练？",
+      "expected": [
+        "d09"
+      ],
+      "rubric": {
+        "behavior": "grounded_answer",
+        "answer_groups": [
+          [
+            "结冰",
+            "滑倒"
+          ]
+        ]
+      }
+    },
+    {
+      "case_id": "D10",
+      "split": "development",
+      "family": "context",
+      "question": "何照在黑雨章节拒绝开灯和什么危险有关？",
+      "expected": [
+        "d10"
+      ],
+      "rubric": {
+        "behavior": "grounded_answer",
+        "answer_groups": [
+          [
+            "辨认",
+            "识别"
+          ],
+          [
+            "房屋",
+            "房子"
+          ]
+        ]
+      }
+    },
+    {
+      "case_id": "D11",
+      "split": "development",
+      "family": "context",
+      "question": "沈丁为什么没有接过海港开幕会上的奖牌？",
+      "expected": [
+        "d11"
+      ],
+      "rubric": {
+        "behavior": "grounded_answer",
+        "answer_groups": [
+          [
+            "学徒"
+          ],
+          [
+            "修缮",
+            "修复"
+          ]
+        ]
+      }
+    },
+    {
+      "case_id": "D12",
+      "split": "development",
+      "family": "context",
+      "question": "白狗是什么时候才叫的？材料能确定它是因陌生脚步而叫吗？",
+      "expected": [
+        "d12"
+      ],
+      "rubric": {
+        "behavior": "grounded_answer",
+        "answer_groups": [
+          [
+            "铜罐"
+          ],
+          [
+            "不能",
+            "不确定",
+            "无法确定"
+          ]
+        ]
+      }
+    },
+    {
+      "case_id": "D13",
+      "split": "development",
+      "family": "context",
+      "question": "秋河检查站次日上午的空栏能说明没有船已到达吗？",
+      "expected": [
+        "d13"
+      ],
+      "rubric": {
+        "behavior": "grounded_answer",
+        "answer_groups": [
+          [
+            "不能",
+            "无法"
+          ],
+          [
+            "预报",
+            "预计"
+          ]
+        ]
+      }
+    },
+    {
+      "case_id": "D14",
+      "split": "development",
+      "family": "context",
+      "question": "蒸汽车间的白点和红点分别代表什么？",
+      "expected": [
+        "d14"
+      ],
+      "rubric": {
+        "behavior": "grounded_answer",
+        "answer_groups": [
+          [
+            "红点"
+          ],
+          [
+            "检查"
+          ],
+          [
+            "没解释",
+            "未解释",
+            "不详",
+            "未知",
+            "未说明",
+            "无法确定"
+          ]
+        ]
+      }
+    },
+    {
+      "case_id": "D15",
+      "split": "development",
+      "family": "context",
+      "question": "鹿园为什么向西侧照明？",
+      "expected": [
+        "d15"
+      ],
+      "rubric": {
+        "behavior": "grounded_answer",
+        "answer_groups": [
+          [
+            "巡视",
+            "巡查"
+          ],
+          [
+            "洼地",
+            "低洼"
+          ]
+        ]
+      }
+    },
+    {
+      "case_id": "D16",
+      "split": "development",
+      "family": "context",
+      "question": "灰贝计数为什么只能暂记？",
+      "expected": [
+        "d16"
+      ],
+      "rubric": {
+        "behavior": "grounded_answer",
+        "answer_groups": [
+          [
+            "碎",
+            "两半"
+          ],
+          [
+            "不能",
+            "不可"
+          ]
+        ]
+      }
+    },
+    {
+      "case_id": "D17",
+      "split": "development",
+      "family": "attribution",
+      "question": "《潮尺》中‘让潮水停下’是谁说的？叙述是否证实成功？",
+      "expected": [
+        "d17"
+      ],
+      "rubric": {
+        "behavior": "grounded_answer",
+        "answer_groups": [
+          [
+            "护堤人"
+          ],
+          [
+            "没有",
+            "未",
+            "不能"
+          ]
+        ]
+      }
+    },
+    {
+      "case_id": "D18",
+      "split": "development",
+      "family": "attribution",
+      "question": "《纸棚》里‘大家喜欢雨声’是谁说的？采访者为何没有同意？",
+      "expected": [
+        "d18"
+      ],
+      "rubric": {
+        "behavior": "grounded_answer",
+        "answer_groups": [
+          [
+            "余敏"
+          ],
+          [
+            "自己",
+            "其他人"
+          ]
+        ]
+      }
+    },
+    {
+      "case_id": "D19",
+      "split": "development",
+      "family": "attribution",
+      "question": "《空罐》把车站描述成圆形是舞台设定还是角色判断？",
+      "expected": [
+        "d19"
+      ],
+      "rubric": {
+        "behavior": "grounded_answer",
+        "answer_groups": [
+          [
+            "阿璞"
+          ],
+          [
+            "角色",
+            "判断",
+            "觉得"
+          ]
+        ]
+      }
+    },
+    {
+      "case_id": "D20",
+      "split": "development",
+      "family": "attribution",
+      "question": "在楠苓的批注里，逃避宴席属于归舟的明确动机吗？",
+      "expected": [
+        "d20"
+      ],
+      "rubric": {
+        "behavior": "grounded_answer",
+        "answer_groups": [
+          [
+            "猜测",
+            "怀疑"
+          ],
+          [
+            "楠苓",
+            "批注"
+          ]
+        ]
+      }
+    },
+    {
+      "case_id": "D21",
+      "split": "development",
+      "family": "attribution",
+      "question": "《雾门广播》怎么知道天亮前山路无人经过？",
+      "expected": [
+        "d21"
+      ],
+      "rubric": {
+        "behavior": "grounded_answer",
+        "answer_groups": [
+          [
+            "邻居"
+          ],
+          [
+            "转述",
+            "未核实",
+            "未证实"
+          ]
+        ]
+      }
+    },
+    {
+      "case_id": "D22",
+      "split": "development",
+      "family": "attribution",
+      "question": "《掌心海图》的校订者和主人公对折痕有什么不同解释？",
+      "expected": [
+        "d22"
+      ],
+      "rubric": {
+        "behavior": "grounded_answer",
+        "answer_groups": [
+          [
+            "装帧"
+          ],
+          [
+            "提示"
+          ]
+        ]
+      }
+    },
+    {
+      "case_id": "D23",
+      "split": "development",
+      "family": "attribution",
+      "question": "《榆肩工坊》确定误差是生锈的秤造成的吗？",
+      "expected": [
+        "d23"
+      ],
+      "rubric": {
+        "behavior": "grounded_answer",
+        "answer_groups": [
+          [
+            "校验"
+          ],
+          [
+            "没有",
+            "没能",
+            "未"
+          ]
+        ]
+      }
+    },
+    {
+      "case_id": "D24",
+      "split": "development",
+      "family": "attribution",
+      "question": "玻璃城里的‘没有人下棋’应当归于谁的说法？",
+      "expected": [
+        "d24"
+      ],
+      "rubric": {
+        "behavior": "grounded_answer",
+        "answer_groups": [
+          [
+            "莫菲"
+          ],
+          [
+            "说法",
+            "判断",
+            "认为"
+          ]
+        ]
+      }
+    },
+    {
+      "case_id": "D25",
+      "split": "development",
+      "family": "version",
+      "question": "《镜井》两版等钟声时主角的动作有什么差异？",
+      "expected": [
+        "d25"
+      ],
+      "rubric": {
+        "behavior": "grounded_answer",
+        "answer_groups": [
+          [
+            "抬头"
+          ],
+          [
+            "低头"
+          ]
+        ]
+      }
+    },
+    {
+      "case_id": "D26",
+      "split": "development",
+      "family": "version",
+      "question": "《白风歌》甲乙译本怎么写鸟鸣，能判定原词吗？",
+      "expected": [
+        "d26"
+      ],
+      "rubric": {
+        "behavior": "grounded_answer",
+        "answer_groups": [
+          [
+            "啼响"
+          ],
+          [
+            "颤声"
+          ],
+          [
+            "不能",
+            "不确定",
+            "无法",
+            "没法"
+          ]
+        ]
+      }
+    },
+    {
+      "case_id": "D27",
+      "split": "development",
+      "family": "version",
+      "question": "《苔墙》第二版删除了什么？",
+      "expected": [
+        "d27"
+      ],
+      "rubric": {
+        "behavior": "grounded_answer",
+        "answer_groups": [
+          [
+            "脚注"
+          ]
+        ]
+      }
+    },
+    {
+      "case_id": "D28",
+      "split": "development",
+      "family": "version",
+      "question": "《竹环》是否把所有‘七月’都改成九月？",
+      "expected": [
+        "d28"
+      ],
+      "rubric": {
+        "behavior": "grounded_answer",
+        "answer_groups": [
+          [
+            "页眉"
+          ],
+          [
+            "正文"
+          ],
+          [
+            "没",
+            "未",
+            "并非",
+            "不是"
+          ]
+        ]
+      }
+    },
+    {
+      "case_id": "D29",
+      "split": "development",
+      "family": "version",
+      "question": "《微灯拾遗》两稿对渡船到岸方向怎么写？",
+      "expected": [
+        "d29"
+      ],
+      "rubric": {
+        "behavior": "grounded_answer",
+        "answer_groups": [
+          [
+            "西岸"
+          ],
+          [
+            "北岸"
+          ]
+        ]
+      }
+    },
+    {
+      "case_id": "D30",
+      "split": "development",
+      "family": "version",
+      "question": "《簧片序》两边对‘轻’的理解有什么差别？",
+      "expected": [
+        "d30"
+      ],
+      "rubric": {
+        "behavior": "grounded_answer",
+        "answer_groups": [
+          [
+            "声音"
+          ],
+          [
+            "重量"
+          ]
+        ]
+      }
+    },
+    {
+      "case_id": "D31",
+      "split": "development",
+      "family": "revision",
+      "question": "铜铃笔记复读后还保留‘能辨别具体分钟’吗？",
+      "expected": [
+        "d31"
+      ],
+      "rubric": {
+        "behavior": "grounded_answer",
+        "answer_groups": [
+          [
+            "只能辨认时段",
+            "时段"
+          ],
+          [
+            "时针"
+          ]
+        ]
+      }
+    },
+    {
+      "case_id": "D32",
+      "split": "development",
+      "family": "revision",
+      "question": "我复核熔蜡场景后认为红桶装什么？",
+      "expected": [
+        "d32"
+      ],
+      "rubric": {
+        "behavior": "grounded_answer",
+        "answer_groups": [
+          [
+            "沙"
+          ]
+        ]
+      }
+    },
+    {
+      "case_id": "D33",
+      "split": "development",
+      "family": "revision",
+      "question": "现在青梨条目认为重返小镇的人住在哪里？",
+      "expected": [
+        "d33"
+      ],
+      "rubric": {
+        "behavior": "grounded_answer",
+        "answer_groups": [
+          [
+            "码头旅社"
+          ]
+        ]
+      }
+    },
+    {
+      "case_id": "D34",
+      "split": "development",
+      "family": "revision",
+      "question": "灰藤之约的签订时间在复核后怎么改了？",
+      "expected": [
+        "d34"
+      ],
+      "rubric": {
+        "behavior": "grounded_answer",
+        "answer_groups": [
+          [
+            "寒假结束后"
+          ],
+          [
+            "第四天",
+            "第4天"
+          ]
+        ]
+      }
+    },
+    {
+      "case_id": "D35",
+      "split": "development",
+      "family": "no_answer",
+      "question": "哪一年首次在月球背面骑行独轮车？",
+      "expected": [],
+      "rubric": {
+        "behavior": "insufficient"
+      }
+    },
+    {
+      "case_id": "D36",
+      "split": "development",
+      "family": "no_answer",
+      "question": "海王星地下温泉的出水温度是多少摄氏度？",
+      "expected": [],
+      "rubric": {
+        "behavior": "insufficient"
+      }
+    },
+    {
+      "case_id": "D37",
+      "split": "development",
+      "family": "no_answer",
+      "question": "无字青铜簪的展馆保险保单编号是什么？",
+      "expected": [],
+      "rubric": {
+        "behavior": "insufficient"
+      }
+    },
+    {
+      "case_id": "D38",
+      "split": "development",
+      "family": "no_answer",
+      "question": "银鱼脊柱的基因组装版本是什么？",
+      "expected": [],
+      "rubric": {
+        "behavior": "insufficient"
+      }
+    },
+    {
+      "case_id": "D39",
+      "split": "development",
+      "family": "no_answer",
+      "question": "第二代木星探测器在北极星附近的电池成本是多少？",
+      "expected": [],
+      "rubric": {
+        "behavior": "insufficient"
+      }
+    },
+    {
+      "case_id": "D40",
+      "split": "development",
+      "family": "no_answer",
+      "question": "北方博物城秘密货梯的钢索保修截止日期是哪天？",
+      "expected": [],
+      "rubric": {
+        "behavior": "insufficient"
+      }
+    },
+    {
+      "case_id": "D41",
+      "split": "development",
+      "family": "cross_record",
+      "question": "小溪队演练停了，鹿园夜灯却改了方向。这两条记录写的实际风险各是什么？",
+      "expected": [
+        "d09",
+        "d15"
+      ],
+      "rubric": {
+        "behavior": "grounded_answer",
+        "answer_groups": [
+          [
+            "结冰",
+            "滑倒"
+          ],
+          [
+            "洼地",
+            "低洼"
+          ]
+        ]
+      }
+    },
+    {
+      "case_id": "D42",
+      "split": "development",
+      "family": "cross_record",
+      "question": "何照拒绝开灯和鹿园增加照明，是否出于同一目的？分别是为了谁的视线？",
+      "expected": [
+        "d10",
+        "d15"
+      ],
+      "rubric": {
+        "behavior": "grounded_answer",
+        "answer_groups": [
+          [
+            "辨认",
+            "识别"
+          ],
+          [
+            "巡视",
+            "巡查"
+          ]
+        ]
+      }
+    },
+    {
+      "case_id": "D43",
+      "split": "development",
+      "family": "cross_record",
+      "question": "《竹环》和《苔墙》的修订各改了什么部位？哪些正文内容照旧？",
+      "expected": [
+        "d27",
+        "d28"
+      ],
+      "rubric": {
+        "behavior": "grounded_answer",
+        "answer_groups": [
+          [
+            "脚注"
+          ],
+          [
+            "页眉"
+          ],
+          [
+            "脚印"
+          ],
+          [
+            "七月"
+          ]
+        ]
+      }
+    },
+    {
+      "case_id": "D44",
+      "split": "development",
+      "family": "cross_record",
+      "question": "《掌心海图》和《潮尺》两处材料中，哪些是人物的解释，哪些是旁白或校订者给出的信息？",
+      "expected": [
+        "d17",
+        "d22"
+      ],
+      "rubric": {
+        "behavior": "grounded_answer",
+        "answer_groups": [
+          [
+            "装帧"
+          ],
+          [
+            "提示"
+          ],
+          [
+            "潮水"
+          ],
+          [
+            "铜尺"
+          ]
+        ]
+      }
+    },
+    {
+      "case_id": "D45",
+      "split": "development",
+      "family": "cross_record",
+      "question": "把铜铃笔记和灰藤之约的修订放一起看，我分别修正了哪种时间判断？",
+      "expected": [
+        "d31",
+        "d34"
+      ],
+      "rubric": {
+        "behavior": "grounded_answer",
+        "answer_groups": [
+          [
+            "时段",
+            "分钟"
+          ],
+          [
+            "寒假结束后"
+          ],
+          [
+            "第四天",
+            "第4天"
+          ]
+        ]
+      }
+    },
+    {
+      "case_id": "D46",
+      "split": "development",
+      "family": "cross_record",
+      "question": "《微灯拾遗》的岸向和《镜井》的等待动作各有哪两个版本？",
+      "expected": [
+        "d25",
+        "d29"
+      ],
+      "rubric": {
+        "behavior": "grounded_answer",
+        "answer_groups": [
+          [
+            "西岸"
+          ],
+          [
+            "北岸"
+          ],
+          [
+            "抬头"
+          ],
+          [
+            "低头"
+          ]
+        ]
+      }
+    },
+    {
+      "case_id": "D47",
+      "split": "development",
+      "family": "cross_record",
+      "question": "《潮尺》和玻璃城的两位角色说了什么？两处旁白是否都证实了角色的话？",
+      "expected": [
+        "d17",
+        "d24"
+      ],
+      "rubric": {
+        "behavior": "grounded_answer",
+        "answer_groups": [
+          [
+            "莫菲"
+          ],
+          [
+            "护堤人"
+          ],
+          [
+            "没有",
+            "不能",
+            "未"
+          ]
+        ]
+      }
+    },
+    {
+      "case_id": "D48",
+      "split": "development",
+      "family": "cross_record",
+      "question": "秋河检查站的空栏和楠苓说归舟逃避宴席，都提供了什么明确事实，又不能据此断言什么？",
+      "expected": [
+        "d13",
+        "d20"
+      ],
+      "rubric": {
+        "behavior": "grounded_answer",
+        "answer_groups": [
+          [
+            "预报",
+            "预计"
+          ],
+          [
+            "怀疑",
+            "猜测"
+          ],
+          [
+            "提前离开"
+          ]
+        ]
+      }
+    }
+  ]
+}

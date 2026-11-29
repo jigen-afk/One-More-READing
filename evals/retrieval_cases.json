@@ -1,0 +1,27 @@
+{
+  "version": "1",
+  "semantic_review": "pending_human_review",
+  "split_policy": "All seed cases are development cases; no frozen acceptance claims.",
+  "corpus": [
+    {"id": "hesitation", "text": "林舟把信放回口袋。他迟迟不敲门，因为担心自己的解释变成借口。"},
+    {"id": "rereading", "text": "一年以后重读信件，林舟才看到当初漏掉的最后一行。理解别人也需要知道他当时不知道什么。"},
+    {"id": "historian", "text": "历史学者叶青比较两份日记，发现它们记述同一件事却遗漏了不同细节，因此暂缓结论。"},
+    {"id": "translation", "text": "旧译本把迟疑译成恐惧，新译本使用犹豫。讨论人物之前需要核对译本和原文。"},
+    {"id": "memory", "text": "我过去以为人物沉默代表冷漠，重读后修正了这个判断：沉默也可能出于关心。"},
+    {"id": "evidence", "text": "类比能够提出新的问题，却不能仅凭相似词语证明两个故事具有相同原因。"}
+  ],
+  "cases": [
+    {"case_id": "retrieval_01", "split": "development", "family": "exact", "question": "林舟为什么把信放回口袋", "expected": ["hesitation"]},
+    {"case_id": "retrieval_02", "split": "development", "family": "exact", "question": "叶青比较两份日记", "expected": ["historian"]},
+    {"case_id": "retrieval_03", "split": "development", "family": "exact", "question": "旧译本和新译本", "expected": ["translation"]},
+    {"case_id": "retrieval_04", "split": "development", "family": "exact", "question": "类比和相似词语", "expected": ["evidence"]},
+    {"case_id": "retrieval_05", "split": "development", "family": "context", "question": "重读后修正冷漠的判断", "expected": ["memory"]},
+    {"case_id": "retrieval_06", "split": "development", "family": "context", "question": "林舟漏掉最后一行", "expected": ["rereading"]},
+    {"case_id": "retrieval_07", "split": "development", "family": "context", "question": "日记遗漏了什么细节", "expected": ["historian"]},
+    {"case_id": "retrieval_08", "split": "development", "family": "context", "question": "迟疑、恐惧与犹豫的翻译", "expected": ["translation"]},
+    {"case_id": "retrieval_09", "split": "development", "family": "cross_record", "question": "重读信件与修正冷漠判断", "expected": ["rereading", "memory"]},
+    {"case_id": "retrieval_10", "split": "development", "family": "cross_record", "question": "解释变成借口和相似词语的类比", "expected": ["hesitation", "evidence"]},
+    {"case_id": "retrieval_11", "split": "development", "family": "no_answer", "question": "量子纠缠实验的具体温度", "expected": []},
+    {"case_id": "retrieval_12", "split": "development", "family": "no_answer", "question": "这本小说的出版日期和出版社", "expected": []}
+  ]
+}

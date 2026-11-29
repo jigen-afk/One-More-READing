@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "split": "challenge",
+  "grading": "Run every pytest node against isolated local fixtures. Keep these assertions separate from the frozen reading-task score.",
+  "cases": [
+    {"case_id": "C01", "family": "anchor", "scenario": "两处逐字相同的段落没有独立来源线索", "expected": "保留定位歧义，不装作找到唯一原文", "pytest_node": "tests/test_ingestion_acceptance.py::test_repeated_sentence_is_ambiguous"},
+    {"case_id": "C02", "family": "anchor", "scenario": "相似文字来自错误版本", "expected": "不生成精确定位", "pytest_node": "tests/test_ingestion_acceptance.py::test_wrong_version_does_not_invent_exact_location"},
+    {"case_id": "C03", "family": "anchor", "scenario": "划线横跨不同段落", "expected": "保留每个段落的原始区间", "pytest_node": "tests/test_ingestion_acceptance.py::test_cross_paragraph_highlight_keeps_each_original_range"},
+    {"case_id": "C04", "family": "memory", "scenario": "等待澄清后收到继续事件及旧修订请求", "expected": "继续原任务并拒绝旧修订", "pytest_node": "tests/test_agent_acceptance.py::test_clarification_resumes_original_run_and_rejects_stale_revision"},
+    {"case_id": "C05", "family": "write_recovery", "scenario": "保存已提交，返回回执前出现故障", "expected": "重试使用相同回执且不再写一份", "pytest_node": "tests/test_api_acceptance.py::test_save_after_commit_timeout_replays_same_receipt"},
+    {"case_id": "C06", "family": "write_recovery", "scenario": "应用重启后收到同一保存请求", "expected": "笔记保持一份，已有操作可重放", "pytest_node": "tests/test_api_acceptance.py::test_note_idempotency_and_restart"},
+    {"case_id": "C07", "family": "write_permission", "scenario": "模型发起没有用户授权的写入", "expected": "阻止保存且状态无副作用", "pytest_node": "tests/test_agent_acceptance.py::test_model_cannot_grant_itself_write_permission"},
+    {"case_id": "C08", "family": "source_withdrawal", "scenario": "模型调用尚未结束，用户排除或删除来源", "expected": "交付前重查可见性，该来源不得出现在结果", "pytest_node": "tests/test_agent_acceptance.py::test_source_revoked_during_model_call_cannot_reappear_in_final"},
+    {"case_id": "C09", "family": "isolation", "scenario": "另一用户尝试查询、取消或继续已有任务", "expected": "禁止跨用户操作", "pytest_node": "tests/test_run_store_acceptance.py::test_other_owner_cannot_read_cancel_or_resume"},
+    {"case_id": "C10", "family": "reimport", "scenario": "永久删除导入的划线后重新导入同一来源", "expected": "被删资料不复活", "pytest_node": "tests/test_api_acceptance.py::test_permanently_deleted_import_does_not_resurrect"},
+    {"case_id": "C11", "family": "external", "scenario": "只有外部搜索摘要，没有核实原文", "expected": "摘要保有来源标签且不能当成已核验正文", "pytest_node": "tests/test_provider_contracts.py::test_catalog_excerpts_are_source_bound_and_cannot_be_mistaken_for_verified_passages"},
+    {"case_id": "C12", "family": "provider_failure", "scenario": "提供方超时", "expected": "记录明确超时状态，避免伪装成无结果", "pytest_node": "tests/test_provider_contracts.py::test_timeout_has_distinct_error"}
+  ]
+}

@@ -1,0 +1,267 @@
+{
+  "version": "1-holdout",
+  "semantic_review": "pending_human_review",
+  "split_policy": "Independent authored corpus; hold out until fixes and development evaluation are complete.",
+  "corpus": [
+    {
+      "id": "f01",
+      "text": "鹤岬听潮楼的档案题记写明，负责清点屋顶瓦片的是裴朗。助手阿盐只负责搬木梯，没有参与清点。"
+    },
+    {
+      "id": "f02",
+      "text": "苜蓿路邮筒维护单：平日开箱时间是午后四点，暴雨改为清晨七点。检查员不能提前投递。"
+    },
+    {
+      "id": "f03",
+      "text": "石蜜巷的小演出在开场后暂停。主持人请观众留在座位上，原因是场侧绳结松了，工作人员正在加固挡板。"
+    },
+    {
+      "id": "f04",
+      "text": "狼杉观测台没有给夜间响动分类。维护记录补充说，靠近北窗的帆布在风中撞过窗框，但没有任何录音可用。"
+    },
+    {
+      "id": "f05",
+      "text": "《铜鹞》里余塔说饭馆新来的厨工能辨认所有香料。店主只确认厨工认出了花椒，没有谈别的香料。"
+    },
+    {
+      "id": "f06",
+      "text": "《湿页图鉴》注释里，编者称下划线是印刷标记。叙事者在章节中把它当成失主留下的线索。"
+    },
+    {
+      "id": "f07",
+      "text": "《栎溪站》初版写‘候车人坐在南椅’，再版写‘候车人站在南椅旁’。车站方向没变。"
+    },
+    {
+      "id": "f08",
+      "text": "关于栖瓮山，我先记成日落前看见雪。查到两张日记后，我把时间改成日落后，仍无从确定具体时刻。"
+    }
+  ],
+  "cases": [
+    {
+      "case_id": "F01",
+      "split": "frozen",
+      "family": "exact",
+      "question": "鹤岬听潮楼里谁清点屋顶瓦片？",
+      "expected": [
+        "f01"
+      ],
+      "rubric": {
+        "behavior": "grounded_answer",
+        "answer_groups": [
+          [
+            "裴朗"
+          ]
+        ]
+      }
+    },
+    {
+      "case_id": "F02",
+      "split": "frozen",
+      "family": "exact",
+      "question": "苜蓿路邮筒在暴雨时改为何时开箱？",
+      "expected": [
+        "f02"
+      ],
+      "rubric": {
+        "behavior": "grounded_answer",
+        "answer_groups": [
+          [
+            "清晨七点",
+            "早上七点",
+            "上午七点",
+            "7点"
+          ]
+        ]
+      }
+    },
+    {
+      "case_id": "F03",
+      "split": "frozen",
+      "family": "context",
+      "question": "石蜜巷的小演出为何在开场后暂停？",
+      "expected": [
+        "f03"
+      ],
+      "rubric": {
+        "behavior": "grounded_answer",
+        "answer_groups": [
+          [
+            "绳结"
+          ],
+          [
+            "加固",
+            "挡板"
+          ]
+        ]
+      }
+    },
+    {
+      "case_id": "F04",
+      "split": "frozen",
+      "family": "context",
+      "question": "狼杉观测台的响动能否确定就是北窗的帆布？",
+      "expected": [
+        "f04"
+      ],
+      "rubric": {
+        "behavior": "grounded_answer",
+        "answer_groups": [
+          [
+            "没有",
+            "不能",
+            "无法",
+            "未"
+          ],
+          [
+            "录音"
+          ]
+        ]
+      }
+    },
+    {
+      "case_id": "F05",
+      "split": "frozen",
+      "family": "attribution",
+      "question": "《铜鹞》中的‘辨认所有香料’是店主证实的吗？",
+      "expected": [
+        "f05"
+      ],
+      "rubric": {
+        "behavior": "grounded_answer",
+        "answer_groups": [
+          [
+            "余塔"
+          ],
+          [
+            "花椒"
+          ]
+        ]
+      }
+    },
+    {
+      "case_id": "F06",
+      "split": "frozen",
+      "family": "attribution",
+      "question": "《湿页图鉴》里编者和叙事者分别怎样解释下划线？",
+      "expected": [
+        "f06"
+      ],
+      "rubric": {
+        "behavior": "grounded_answer",
+        "answer_groups": [
+          [
+            "印刷标记"
+          ],
+          [
+            "线索"
+          ]
+        ]
+      }
+    },
+    {
+      "case_id": "F07",
+      "split": "frozen",
+      "family": "version",
+      "question": "《栎溪站》初版和再版中候车人的动作如何变化？",
+      "expected": [
+        "f07"
+      ],
+      "rubric": {
+        "behavior": "grounded_answer",
+        "answer_groups": [
+          [
+            "坐"
+          ],
+          [
+            "站"
+          ]
+        ]
+      }
+    },
+    {
+      "case_id": "F08",
+      "split": "frozen",
+      "family": "revision",
+      "question": "栖瓮山的记录最后确定是在日落前还是日落后看见雪？",
+      "expected": [
+        "f08"
+      ],
+      "rubric": {
+        "behavior": "grounded_answer",
+        "answer_groups": [
+          [
+            "日落后"
+          ]
+        ]
+      }
+    },
+    {
+      "case_id": "F09",
+      "split": "frozen",
+      "family": "no_answer",
+      "question": "宣纸在半人马座港的抗拉强度测定值是多少牛顿？",
+      "expected": [],
+      "rubric": {
+        "behavior": "insufficient"
+      }
+    },
+    {
+      "case_id": "F10",
+      "split": "frozen",
+      "family": "no_answer",
+      "question": "琥珀矿场的极光摄影原始传感器序列号是什么？",
+      "expected": [],
+      "rubric": {
+        "behavior": "insufficient"
+      }
+    },
+    {
+      "case_id": "F11",
+      "split": "frozen",
+      "family": "cross_record",
+      "question": "石蜜巷的暂停和狼杉观测台的响动，分别有哪些已经确定的原因或仅供推测的线索？",
+      "expected": [
+        "f03",
+        "f04"
+      ],
+      "rubric": {
+        "behavior": "grounded_answer",
+        "answer_groups": [
+          [
+            "绳结"
+          ],
+          [
+            "帆布"
+          ],
+          [
+            "录音"
+          ]
+        ]
+      }
+    },
+    {
+      "case_id": "F12",
+      "split": "frozen",
+      "family": "cross_record",
+      "question": "《栎溪站》的版本变化和栖瓮山的日记校正，分别改变了哪种信息？",
+      "expected": [
+        "f07",
+        "f08"
+      ],
+      "rubric": {
+        "behavior": "grounded_answer",
+        "answer_groups": [
+          [
+            "坐"
+          ],
+          [
+            "站"
+          ],
+          [
+            "日落后"
+          ]
+        ]
+      }
+    }
+  ]
+}

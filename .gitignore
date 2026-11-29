@@ -1,0 +1,45 @@
+# Local environment files; keep credential-free templates
+.env
+.env.*
+!.env.example
+!.env.*.example
+
+# Python environments and generated files
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+.coverage.*
+htmlcov/
+
+# Private runtime data, local databases, and logs
+.runtime/
+data/
+*.db
+*.db-*
+*.sqlite
+*.sqlite-*
+*.sqlite3
+*.sqlite3-*
+*.log
+
+# Web dependencies and build outputs
+apps/web/node_modules/
+apps/web/dist/
+*.tsbuildinfo
+
+# Generated evaluation reports; keep authored acceptance Markdown
+evals/reports/local-*
+/evals/results/*.json
+/evals/results/*.xml
+playwright-report/
+test-results/
+
+# Operating system metadata
+.DS_Store
+Thumbs.db
+Desktop.ini

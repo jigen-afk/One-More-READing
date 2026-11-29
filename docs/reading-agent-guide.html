@@ -1,0 +1,437 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Reading Agent 项目入门指南。跟踪一次阅读回顾，理解检索、引用、恢复和幂等写入，并练习 Agent 应用岗面试。">
+  <title>回读 · Reading Agent 项目拆解</title>
+  <style>
+    :root { color-scheme: light; --paper:#f6f4ed; --sheet:#fffdf7; --ink:#202a25; --muted:#535d55; --line:#d8d9cd; --green:#214c3a; --dark:#142820; --mint:#cef290; --rust:#963e2b; --mono:'IBM Plex Mono',Consolas,monospace; --sans:'Instrument Sans','Microsoft YaHei UI','PingFang SC',sans-serif; }
+    * { box-sizing:border-box; }
+    html { scroll-behavior:smooth; scroll-padding-top:5.7rem; }
+    body { margin:0; background:var(--paper); color:var(--ink); font:16px/1.75 var(--sans); }
+    a { color:var(--green); text-underline-offset:.21em; }
+    a:hover { color:var(--rust); }
+    a:focus-visible, button:focus-visible, summary:focus-visible { outline:3px solid #b85839; outline-offset:4px; }
+    h1,h2,h3,p,ol,ul,dl,dd,pre { margin:0; }
+    h1,h2,h3 { line-height:1.2; }
+    h2 { font-size:clamp(1.65rem,3vw,2.65rem); letter-spacing:-.04em; }
+    h3 { font-size:1.13rem; }
+    code { font: .88em/1.5 var(--mono); overflow-wrap:anywhere; }
+    button { font:inherit; cursor:pointer; }
+    .wrap { width:min(1112px,calc(100% - 64px)); margin-inline:auto; }
+    .skip { position:absolute; top:.5rem; left:.5rem; transform:translateY(-150%); z-index:5; padding:.4rem 1rem; background:var(--sheet); }
+    .skip:focus { transform:none; }
+    .site-nav { background:var(--paper); border-bottom:1px solid var(--line); position:sticky; top:0; z-index:2; }
+    .nav-inner { display:flex; align-items:center; min-height:65px; justify-content:space-between; gap:1rem; }
+    .brand { display:inline-flex; gap:.6rem; align-items:center; font-weight:750; text-decoration:none; color:var(--ink); white-space:nowrap; }
+    .brand-mark { width:18px; height:18px; border:1px solid var(--green); border-radius:3px 6px 6px 3px; background:linear-gradient(90deg,var(--green) 34%,transparent 34%); }
+    .site-nav ul { display:flex; gap:clamp(.9rem,3vw,2rem); list-style:none; padding:0; }
+    .site-nav li a { font-size:.86rem; font-weight:650; text-decoration:none; display:block; padding:.5rem 0; }
+    .hero { color:#fbfff4; background:var(--dark); }
+    .hero-inner { min-height:400px; display:grid; grid-template-columns:1.25fr 1fr; gap:clamp(2rem,7vw,6rem); align-items:center; padding-block:clamp(3rem,7vw,6rem); }
+    .eyebrow { font-family:var(--mono); color:var(--green); font-size:.75rem; font-weight:700; letter-spacing:.13em; }
+    .hero .eyebrow { color:var(--mint); }
+    h1 { font-size:clamp(2.9rem,7vw,6.8rem); font-weight:800; letter-spacing:-.08em; margin-block:.65rem 1.05rem; }
+    .hero p { color:#d8e2d6; max-width:34ch; font-size:1.04rem; }
+    .hero-action { display:inline-block; margin-top:1.35rem; border-radius:6px; background:var(--mint); padding:.55rem .9rem; color:var(--dark); font-size:.9rem; text-decoration:none; font-weight:750; }
+    .hero-action:hover { color:var(--dark); background:#e8ffc4; }
+    .hero-rail { list-style:none; padding:0 0 0 1.2rem; border-left:1px solid #678172; }
+    .hero-rail li { display:grid; grid-template-columns:6.1rem 1fr; align-items:baseline; gap:.75rem; padding:.63rem 0; border-bottom:1px solid #415b4d; }
+    .hero-rail li:last-child { border-bottom:0; }
+    .hero-rail code { color:var(--mint); }
+    main section { padding-block:clamp(2.8rem,6vw,5.25rem); border-bottom:1px solid var(--line); }
+    .section-head { display:grid; gap:.55rem; margin-bottom:1.45rem; }
+    .section-head p { color:var(--muted); max-width:72ch; }
+    .architecture { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; }
+    .module { background:var(--sheet); border:1px solid var(--line); border-radius:8px; padding:1.15rem; min-width:0; }
+    .module h3 { margin-bottom:.5rem; }
+    .module p { color:var(--muted); font-size:.92rem; margin-bottom:.65rem; }
+    .refs { display:flex; flex-wrap:wrap; align-items:baseline; gap:.3rem .8rem; font-size:.8rem; }
+    .glossary { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); margin-top:1.35rem; border-block:1px solid var(--line); }
+    .glossary > div { padding:.85rem 1.1rem; border-right:1px solid var(--line); }
+    .glossary > div:first-child { padding-left:0; }
+    .glossary > div:last-child { border-right:0; }
+    dt { font-weight:750; }
+    dd { color:var(--muted); font-size:.89rem; }
+    .scenario-controls { display:flex; flex-wrap:wrap; gap:.55rem; margin-bottom:1rem; }
+    .scenario-controls button, .walk-actions button { padding:.42rem .79rem; min-height:44px; border-radius:5px; background:var(--sheet); color:var(--ink); border:1px solid #adb5a9; font-size:.88rem; font-weight:680; }
+    .scenario-controls button[aria-pressed="true"], .walk-actions .advance { background:var(--green); border-color:var(--green); color:#fff; }
+    button:disabled { opacity:.5; cursor:default; }
+    .walkthrough { background:var(--sheet); border:1px solid var(--line); border-radius:12px; overflow:hidden; }
+    .prompt { display:grid; grid-template-columns:auto 1fr; gap:.7rem; padding:1.1rem 1.35rem; background:#e9efd9; color:#263c2f; border-bottom:1px solid var(--line); }
+    .prompt b { font-size:.8rem; padding-top:.12rem; }
+    .walk-grid { display:grid; grid-template-columns:minmax(170px,1fr) minmax(0,2.55fr); }
+    .step-list { list-style:none; padding:1.25rem .9rem; border-right:1px solid var(--line); }
+    .step-list button { display:flex; align-items:center; gap:.65rem; width:100%; min-height:45px; border:0; border-radius:4px; padding:.5rem; text-align:left; color:var(--ink); background:transparent; font-size:.9rem; }
+    .step-list button:hover { background:#eef1e7; }
+    .step-list button[aria-current="step"] { background:var(--green); color:#fff; }
+    .step-list span { font: .73rem/1 var(--mono); }
+    .step-content { padding:1.55rem clamp(1rem,4vw,2.2rem); min-height:250px; }
+    .step-content h3 { margin:.35rem 0 .55rem; font-size:1.52rem; }
+    .step-content .refs { margin-top:.65rem; }
+    .step-output { margin-top:1rem; padding:.65rem .8rem; background:var(--paper); border-left:3px solid var(--green); font-size:.9rem; }
+    .walk-actions { display:flex; flex-wrap:wrap; gap:.6rem; padding:0 clamp(1rem,4vw,2.2rem) 1.3rem; }
+    .compare { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; margin-top:1.2rem; }
+    .compare article { border-top:2px solid var(--green); padding:.7rem .4rem .15rem 0; }
+    .compare p { margin-top:.35rem; font-size:.9rem; color:var(--muted); }
+    .state-panel { margin-top:1.5rem; padding:1.15rem; background:#e9efd9; border-radius:6px; }
+    .state-panel p { font-size:.9rem; margin-top:.4rem; }
+    .state-panel strong { color:var(--green); }
+    .interview-grid { display:grid; grid-template-columns:minmax(0,2.15fr) minmax(0,1fr); gap:clamp(1rem,4vw,2.5rem); align-items:start; }
+    .question { border-top:1px solid var(--line); }
+    .question:last-child { border-bottom:1px solid var(--line); }
+    .question summary { cursor:pointer; display:grid; list-style:none; grid-template-columns:2rem 1fr 1.25rem; align-items:baseline; gap:.7rem; min-height:54px; padding:.9rem 0; font-weight:750; line-height:1.5; }
+    .question summary::-webkit-details-marker { display:none; }
+    .question summary::after { content:'+'; color:var(--green); font:1.2rem/1 var(--mono); }
+    .question[open] summary::after { content:'−'; }
+    .question summary:hover { color:var(--rust); }
+    .index { color:var(--rust); font:.78rem/1 var(--mono); }
+    .qa-body { display:grid; gap:.75rem; padding:0 1.5rem 1.15rem 2.7rem; }
+    .qa-body p { font-size:.93rem; }
+    .qa-body p strong { color:var(--green); }
+    .qa-body p strong::after { content:'　'; }
+    .interview-note { color:#f7fff0; background:var(--dark); border-radius:8px; padding:1.2rem; }
+    .interview-note h3 { margin-bottom:.55rem; }
+    .interview-note p, .interview-note li { color:#e2eadd; font-size:.9rem; }
+    .interview-note ol { padding-left:1.25rem; margin-top:.75rem; }
+    .interview-note li + li { margin-top:.42rem; }
+    .interview-note .subhead { color:var(--mint); margin-top:1.2rem; }
+    .run-grid { display:grid; grid-template-columns:minmax(0,1.15fr) minmax(0,1fr); gap:1.15rem; }
+    .run-grid > div { min-width:0; }
+    .run-grid h3 { margin-bottom:.55rem; }
+    pre { padding:1rem 1.1rem; border-radius:7px; color:#e9ffd1; background:var(--dark); line-height:1.65; white-space:pre-wrap; }
+    .run-grid p { margin-top:.6rem; font-size:.89rem; color:var(--muted); }
+    .run-grid ol { padding-left:1.25rem; }
+    .run-grid li { font-size:.9rem; margin-bottom:.45rem; }
+    footer { padding:1.2rem 0 2rem; font-size:.82rem; color:var(--muted); }
+    footer .wrap { display:flex; justify-content:space-between; flex-wrap:wrap; gap:.5rem 1rem; }
+    @media(max-width:800px) {
+      .wrap { width:calc(100% - 36px); }
+      .architecture { grid-template-columns:repeat(2,minmax(0,1fr)); }
+      .hero-inner { gap:1.5rem; min-height:0; }
+      .hero-rail li { grid-template-columns:1fr; gap:.12rem; }
+      .interview-grid,.run-grid { grid-template-columns:1fr; }
+    }
+    @media(max-width:560px) {
+      .nav-inner { min-height:52px; }
+      .brand span:last-child { display:none; }
+      .site-nav ul { gap:.85rem; }
+      .site-nav li a { font-size:.8rem; }
+      .hero-inner,.architecture,.compare,.glossary,.walk-grid { grid-template-columns:1fr; }
+      .hero-inner { padding-block:2.3rem; }
+      .hero-rail li { grid-template-columns:5.7rem 1fr; }
+      .glossary > div { border-right:0; padding:.6rem 0; }
+      .glossary > div + div { border-top:1px solid var(--line); }
+      .prompt { grid-template-columns:1fr; gap:.18rem; padding:.7rem .9rem; }
+      .step-list { display:flex; flex-wrap:wrap; gap:.2rem; border-right:0; border-bottom:1px solid var(--line); padding:.65rem; }
+      .step-list button { padding:.36rem .45rem; gap:.3rem; font-size:.81rem; }
+      .step-content { min-height:0; }
+      .qa-body { padding-left:.25rem; padding-right:.25rem; }
+      .question summary { grid-template-columns:1.4rem 1fr 1rem; gap:.4rem; }
+    }
+    @media(prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } }
+  </style>
+</head>
+<body id="top">
+  <a class="skip" href="#main">跳到正文</a>
+  <header class="site-nav">
+    <nav class="wrap nav-inner" aria-label="章节导航">
+      <a class="brand" href="#top" aria-label="回读项目拆解，返回顶部"><span class="brand-mark" aria-hidden="true"></span><span>回读 · 项目拆解</span></a>
+      <ul><li><a href="#architecture">项目框架</a></li><li><a href="#walkthrough">运行演示</a></li><li><a href="#interviews">面试题</a></li><li><a href="#local">本地运行</a></li></ul>
+    </nav>
+  </header>
+  <main id="main">
+    <div class="hero">
+      <div class="wrap hero-inner">
+        <div>
+          <div class="eyebrow">READING AGENT / 项目入门</div>
+          <h1>回读</h1>
+          <p>带着今天的问题找回旧划线，点开对应原文，再把新的想法保存到议题。这是一个单人、本地运行的阅读助手。</p>
+          <a class="hero-action" href="#walkthrough">跟踪一次提问 ↓</a>
+        </div>
+        <ol class="hero-rail" aria-label="阅读回顾的四个环节">
+          <li><code>INPUT</code><span>在议题中提问</span></li>
+          <li><code>RETRIEVE</code><span>召回笔记与正文</span></li>
+          <li><code>VERIFY</code><span>核对引用与位置</span></li>
+          <li><code>SAVE</code><span>按用户请求保存想法</span></li>
+        </ol>
+      </div>
+    </div>
+
+    <section id="architecture" class="wrap">
+      <header class="section-head"><h2>项目框架</h2><p>React 页面向 FastAPI 发请求。API 把回顾任务写入数据库，进程内的后台线程领取任务。普通导入、编辑和删除直接走数据 API 与数据层。</p></header>
+      <div class="architecture">
+        <article class="module"><h3>前端 · React / TypeScript</h3><p>书库导入、笔记维护、议题回顾。<code>Review.tsx</code> 提交请求、订阅任务快照，<code>ContextPanel.tsx</code> 展示原文和划线。</p><p class="refs"><a href="../apps/web/src/Review.tsx"><code>Review.tsx</code></a><a href="../apps/web/src/ContextPanel.tsx"><code>ContextPanel.tsx</code></a></p></article>
+        <article class="module"><h3>API · FastAPI</h3><p><code>POST /api/runs</code> 创建任务并返回 <code>202</code>。<code>main.py</code> 管启动、路由、后台线程和 SSE，<code>data_api.py</code> 管书库、笔记和议题。</p><p class="refs"><a href="../backend/app/main.py"><code>main.py</code></a><a href="../backend/app/data_api.py"><code>data_api.py</code></a></p></article>
+        <article class="module"><h3>编排 · 单个 Agent</h3><p><code>intent.py</code> 选择运行方式。<code>agent.py</code> 准备证据，用小型 LangGraph 图执行模型步骤、工具和核验。</p><p class="refs"><a href="../backend/app/intent.py"><code>intent.py</code></a><a href="../backend/app/agent.py"><code>agent.py</code></a></p></article>
+        <article class="module"><h3>检索与定位 · Evidence</h3><p><code>retrieval.py</code> 找候选、读上下文并重核证据。<code>ingestion.py</code> 解析 EPUB/TXT，把划线匹配回特定版本的正文。</p><p class="refs"><a href="../backend/app/retrieval.py"><code>retrieval.py</code></a><a href="../backend/app/ingestion.py"><code>ingestion.py</code></a></p></article>
+        <article class="module"><h3>数据与运行状态 · SQLAlchemy</h3><p><code>store.py</code> 管资料、笔记和写入回执。<code>run_store.py</code> 管任务、租约和检查点。默认 SQLite，可选 PostgreSQL + pgvector，迁移由 Alembic 管理。</p><p class="refs"><a href="../backend/app/store.py"><code>store.py</code></a><a href="../backend/app/run_store.py"><code>run_store.py</code></a></p></article>
+        <article class="module"><h3>外部适配 · 模型与资料</h3><p>模型、微信读书和公开检索通过适配器接入。未配置模型时，仍可搜索本地材料、查看原文、继续议题和保存想法。</p><p class="refs"><a href="../backend/app/providers.py"><code>providers.py</code></a><a href="../backend/app/public_search.py"><code>public_search.py</code></a><a href="../backend/app/settings.py"><code>settings.py</code></a></p></article>
+      </div>
+      <dl class="glossary">
+        <div><dt>RAG · 检索增强生成</dt><dd>先找相关材料，再把材料和问题交给模型组织回答。</dd></div>
+        <div><dt>Harness · 模型运行框架</dt><dd>应用控制模型能用哪些工具、证据够不够、何时停止，以及失败后如何继续。</dd></div>
+        <div><dt>Skill · 阅读方法</dt><dd>版本化的阅读指导。跨书比较和恢复阅读语境各有一份，模型在动态回顾中按需使用。</dd></div>
+      </dl>
+    </section>
+
+    <section id="walkthrough" class="wrap">
+      <header class="section-head"><h2>一条请求怎么跑完</h2><p>选一个场景，再点步骤看输入、代码和输出。书名、问题和结果均为演示，页面可离线打开。</p></header>
+      <noscript><p>开启浏览器 JavaScript 可查看逐步演示。下方模式对照、状态说明和面试题也可直接阅读。</p></noscript>
+      <div id="walk-interactive" hidden>
+        <div class="scenario-controls" id="scenarios" role="group" aria-label="选择运行场景"></div>
+        <div class="walkthrough">
+          <div class="prompt"><b>示例输入</b><span id="scenario-prompt"></span></div>
+          <div class="walk-grid">
+            <ol class="step-list" id="step-list" aria-label="执行步骤"></ol>
+            <div>
+              <div class="step-content" aria-live="polite" aria-atomic="true">
+                <div class="eyebrow" id="step-progress"></div>
+                <h3 id="step-heading"></h3>
+                <p id="step-detail"></p>
+                <p class="step-output"><strong>得到</strong>　<span id="step-output"></span></p>
+                <p class="refs"><a id="step-source"></a></p>
+              </div>
+              <div class="walk-actions"><button type="button" id="step-prev">上一步</button><button type="button" id="step-next" class="advance">下一步 →</button></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="compare" aria-label="三种回顾方式的区别">
+        <article><h3>只找材料 <code>search</code></h3><p>召回自己的笔记与正文，直接返回材料。适合找划线、原文定位或无模型的环境。</p></article>
+        <article><h3>固定 RAG <code>rag</code></h3><p>按程序取证，可预先扩读最多 3 条带段落 ID 的候选，再让模型回答。适合常规归纳。</p></article>
+        <article><h3>动态补查 <code>agent</code></h3><p>基于当前证据决定要不要换词搜索、读邻近正文或澄清。适合跨材料、需要追查证据的问题。</p></article>
+      </div>
+      <aside class="state-panel" aria-label="回顾任务状态">
+        <h3>任务状态由数据库记录</h3>
+        <p><strong>排队</strong> <code>queued</code> → <strong>执行</strong> <code>running</code> → <strong>结束</strong> <code>completed</code>。等用户时进入 <code>waiting_user</code>，提交澄清后重新入队。取消和异常分别记录为 <code>cancelled</code> 和 <code>failed</code>。</p>
+        <p><code>completed</code> 表示运行已结束。看 <code>outcome</code> 可区分完整结果、部分结果和材料不足。<a href="../backend/app/main.py">查看任务快照与 SSE 实现</a></p>
+      </aside>
+    </section>
+
+    <section id="interviews" class="wrap">
+      <header class="section-head"><h2>面试官问「遇到这个问题怎么解决？」</h2><p>先说问题怎么暴露，再讲定位、改动、验证与取舍。按你实际负责的部分调整措辞，数据可以引用仓库验收记录。</p></header>
+      <div class="interview-grid">
+        <div>
+          <details class="question" open>
+            <summary><span class="index">01</span><span>模型编造引用，或者引用编号对了、原话却是编的，怎么办？</span></summary>
+            <div class="qa-body">
+              <p><strong>怎么答</strong>项目用短编号让模型引用本轮证据。服务端把编号映射到当前证据，核对直接引文是否出现在被引材料里，并重查来源是否仍有效。指定两本书的比较要求两边都有材料及引用。校验失败时，有证据且预算允许就尝试一次修复，仍失败便展示可核验材料和限制说明。</p>
+              <p><strong>怎么证明</strong>测试注入虚构证据和不受支持的引文。原开发基准中，10 道有资料题的有效引用回答从 RAG 1/10、Agent 4/10 分别提升到 10/10。</p>
+              <p><strong>追问</strong>原话能在来源里找到，就说明结论成立吗？只能验证出处、原话和覆盖范围。结论是否获得证据支持还需要人工语义评估。</p>
+              <p class="refs"><a href="../backend/app/review_protocol.py">模型输出协议</a><a href="../tests/test_agent_acceptance.py">异常引用测试</a><a href="../evals/results/repair-acceptance-2026-11-16.md">修复验收</a></p>
+            </div>
+          </details>
+          <details class="question">
+            <summary><span class="index">02</span><span>中文关键词召回不准，同义改写搜不到，怎么排查？</span></summary>
+            <div class="qa-body">
+              <p><strong>怎么答</strong>先分开测有材料题和无材料题，定位到长问题只重叠一个词也会误召回。调高长查询的词项匹配门槛，保留明确书名等命中。关键词分支处理书名和原词，可选向量分支处理改写，按排名用 RRF 合并；嵌入不可用时保留关键词结果。</p>
+              <p><strong>怎么证明</strong>48 道开发题中，42 道有资料题保持找齐标注材料，6 道无资料题的零误召回从 2/6 提升到 6/6。验收记录也包含无关键词重叠的真实中文向量例子。</p>
+              <p><strong>追问</strong>为什么叫 RRF？每路结果按名次贡献分数，名次越靠前贡献越大。这样能合并关键词和向量的不同分值尺度。当前向量使用精确余弦，语料量扩大后要重新测延迟。</p>
+              <p class="refs"><a href="../backend/app/retrieval.py">检索实现</a><a href="../tests/test_hybrid_retrieval_acceptance.py">混合检索测试</a><a href="../evals/results/frozen-acceptance-2026-11-16.md">开发集与冻结集</a></p>
+            </div>
+          </details>
+          <details class="question">
+            <summary><span class="index">03</span><span>Agent 一直查同样的东西，成本和延迟失控，怎么办？</span></summary>
+            <div class="qa-body">
+              <p><strong>怎么答</strong>先看 <code>/api/runs/{id}/trace</code> 里的模型次数、工具事件和命中规模。按请求分流，把动态补查留给多步问题。重复查询用哈希拦住；补查没加证据时优先用已有证据收束，无证据且持续无进展就返回限制或适时澄清。</p>
+              <p><strong>怎么证明</strong>代码在每次模型调用前检查时间、调用次数和供应商回报的 token。常规 RAG 最多 2 次模型调用，Agent 最多 6 次；单次供应商超时由适配器处理。完整冻结集验收的 p95 分别为 4.98 秒和 5.47 秒，Agent 的供应商回报 token 约为 RAG 的 1.46 倍。</p>
+              <p><strong>追问</strong>怎么选 RAG 或 Agent？先按问题是否要二次取证分流，再对同一组题测质量、工具调用、耗时和 token。这里的 token 来自供应商响应，实际费用需对账。</p>
+              <p class="refs"><a href="../backend/app/agent.py">预算和无进展分支</a><a href="../backend/app/main.py">Trace API</a><a href="../evals/results/frozen-acceptance-2026-11-16.md">模式对照</a></p>
+            </div>
+          </details>
+          <details class="question">
+            <summary><span class="index">04</span><span>保存已提交，客户端却超时。重试怎么避免重复写入？</span></summary>
+            <div class="qa-body">
+              <p><strong>怎么答</strong>复现「数据库提交之后、返回回执之前」的超时。写入走用户明确发起的按钮或保存命令；文本命令使用稳定的 <code>run_id + ':1'</code>。数据层在同一事务提交笔记与回执，以 <code>owner_id + operation_id</code> 查重。同 ID 同内容返回已有记录，换内容报冲突。</p>
+              <p><strong>怎么证明</strong>故障注入后用原 ID 重试，拿到原笔记 ID；重建应用后仍只有一条。另有 PostgreSQL 并发回执用例和数据库重启验收。</p>
+              <p><strong>追问</strong>用户事件 ID 和操作 ID 各管什么？前者避免同一提问重投创建两个 run，后者负责业务写入幂等。模型的「已保存」文案不能代替数据库回执。</p>
+              <p class="refs"><a href="../backend/app/store.py">笔记与回执事务</a><a href="../tests/test_api_acceptance.py">超时与重启测试</a><a href="../docs/database-retrieval-acceptance.md">数据库验收</a></p>
+            </div>
+          </details>
+          <details class="question">
+            <summary><span class="index">05</span><span>执行到一半重启，怎么恢复？恢复期间资料被删除呢？</span></summary>
+            <div class="qa-body">
+              <p><strong>怎么答</strong>把任务状态放在 <code>RunStore</code>。后台线程领取租约，进程中断后可在租约过期时由新 worker 接管。节点边界只保存证据引用、检索哈希、计数和剩余预算。恢复时按所有者、版本、哈希和可见性重读，撤销了的材料会被剔除。</p>
+              <p><strong>怎么证明</strong>在读取完成后注入故障，验证恢复继承已完成的搜索，来源撤销后不会再送入模型；旧租约也无法覆盖新检查点。</p>
+              <p><strong>追问</strong>用户澄清也靠租约恢复吗？澄清通过 <code>resume</code> 提交当前任务的 <code>revision</code> 与新的用户事件 ID，版本匹配才重新入队，一轮允许一次澄清。</p>
+              <p class="refs"><a href="../backend/app/run_store.py">任务状态、租约与版本</a><a href="../tests/test_review_checkpoint.py">检查点恢复用例</a><a href="../tests/test_run_store_acceptance.py">取消和版本冲突用例</a></p>
+            </div>
+          </details>
+          <details class="question">
+            <summary><span class="index">06</span><span>同一句话出现多次，又有版本差异和 Emoji，原文怎么定位？</span></summary>
+            <div class="qa-body">
+              <p><strong>怎么答</strong>先确认正文版本，再按章节、位置和文本找匹配。规范化去掉部分差异时，保留每个规范化字符到原文区间的映射。同一句匹配多处就标为歧义；唯一精确或规范化匹配才用于高亮。模糊匹配只提示可能位置。</p>
+              <p><strong>怎么证明</strong>测试覆盖不同版本、同句重复、跨段划线和含 Emoji 的位置。协议用 Unicode 码点的左闭右开区间，前端按码点切片，在获取浏览器选区时换算下标。</p>
+              <p><strong>追问</strong>为什么保留原始文本？规范化会改变字符串长度和字符形态，用户最终要看到导入版本里的准确位置和文字。</p>
+              <p class="refs"><a href="../backend/app/ingestion.py">定位与字符映射</a><a href="../apps/web/src/ContextPanel.tsx">前端选区换算</a><a href="../tests/test_ingestion_acceptance.py">定位测试</a></p>
+            </div>
+          </details>
+          <details class="question">
+            <summary><span class="index">07</span><span>怎样控制联网范围和已删除笔记的可见性？</span></summary>
+            <div class="qa-body">
+              <p><strong>怎么答</strong>主界面由意图层识别明确联网指令和限定的公开书目查询，只把指定的公开词或书名交给搜索适配器。公开摘要单独展示。本地读写带服务端提供的所有者，检索、证据核验和运行结果均处理排除、删除和版本变更。对已永久删除的导入记录保留删除标记，避免重导入复活。</p>
+              <p><strong>怎么证明</strong>测试断言外部适配器只收到公开关键词，结果与私有证据分开。另有跨所有者访问、回顾过程中撤销证据、永久删除后重导入的用例。</p>
+              <p><strong>追问</strong>能说私有资料从不出本机吗？启用外部模型时，当前问题、相关议题历史和召回片段会提供给模型。模型供应商和公开搜索服务的输入边界应分别说明。</p>
+              <p class="refs"><a href="../backend/app/intent.py">公开词提取与路由</a><a href="../tests/test_intent_and_public_search.py">外部搜索契约</a><a href="../tests/test_api_acceptance.py">永久删除后重导入</a></p>
+            </div>
+          </details>
+          <details class="question">
+            <summary><span class="index">08</span><span>一次演示看着不错，怎么知道 Agent 真的更可靠？</span></summary>
+            <div class="qa-body">
+              <p><strong>怎么答</strong>用确定性测试覆盖权限、重试和状态；用隔离数据库经真实 <code>/api/runs</code> 测检索与回答。开发题用来定位问题，冻结题复验，每次重复重建数据库。自动评分核对目标证据、引用关联、答案要点、无材料处理和未授权写入。期望答案留在评测端。</p>
+              <p><strong>怎么证明</strong>完整冻结集运行中，搜索、固定 RAG 和 Agent 各有 12/12 题三次都过自动检查。后续检索精度修订影响了 4 道冻结题的候选，对这 4 题定向重跑两种模型模式，均为 4/4 题三次全过。</p>
+              <p><strong>追问</strong>可以据此说 Agent 比固定 RAG 更好吗？这批自动得分相同，调用开销不同。还需人工语义评分和真实阅读反馈，才能比较额外补查带来的价值。</p>
+              <p class="refs"><a href="../evals/README.md">评测方法</a><a href="../evals/run_benchmark.py">基准执行器</a><a href="../evals/results/frozen-acceptance-2026-11-16.md">冻结集结果</a></p>
+            </div>
+          </details>
+          <details class="question">
+            <summary><span class="index">09</span><span>第三方返回「没有下一页」，但实际少了笔记，怎么查？</span></summary>
+            <div class="qa-body">
+              <p><strong>怎么答</strong>微信读书的实际样本返回了 <code>hasMore=0</code>，但 <code>totalCount</code> 大于已读条数。适配器在上限内加大 <code>count</code> 重新取完整快照，再按稳定的 <code>reviewId</code> 去重。仍拿不齐就报告同步不完整。逐书导入让失败后可重跑，已导入内容按来源 ID 合并并保留本地修订。</p>
+              <p><strong>怎么证明</strong>仓库验收记录显示，单本实测从 20/28 条补齐到 28/28，另用临时库通过应用 API 验证了全量同步。</p>
+              <p><strong>追问</strong>为什么不直接拿游标补旧页？这类响应的 <code>synckey</code> 表示增量快照，可能拿不到更早记录。重新取快照后，用总数与唯一 ID 数检查完整性。</p>
+              <p class="refs"><a href="../backend/app/providers.py">微信读书分页适配</a><a href="../tests/test_provider_contracts.py">供应商契约测试</a><a href="../evals/results/repair-acceptance-2026-11-16.md">实测记录</a></p>
+            </div>
+          </details>
+        </div>
+        <aside class="interview-note">
+          <h3>60 秒项目介绍</h3>
+          <p>回读帮用户用一个问题找回过去的划线和想法。系统先判断要找材料、做归纳还是补查，再取有来源的证据。跨书比较时，可以搜索或读邻近段落，输出前由服务端核验引用。显式保存通过事务与回执实现幂等。</p>
+          <h3 class="subhead">现场答题顺序</h3>
+          <ol><li>说清用户看到的异常。</li><li>讲你如何复现并定位问题。</li><li>描述关键改动与取舍。</li><li>拿一个测试或指标收尾。</li></ol>
+        </aside>
+      </div>
+    </section>
+
+    <section id="local" class="wrap">
+      <header class="section-head"><h2>在本地走一遍</h2><p>从仓库根目录启动。第一次可以只导入一份自造 TXT，先体验无模型的回顾闭环。</p></header>
+      <div class="run-grid">
+        <div>
+          <h3>安装、构建、启动</h3>
+          <pre><code>python -m pip install -r requirements.txt
+npm --prefix apps/web ci
+npm --prefix apps/web run build
+python -m alembic upgrade head
+python -m uvicorn backend.app.main:app --host 127.0.0.1 --port 8000</code></pre>
+          <p>打开 <a href="http://127.0.0.1:8000/">本地应用</a>。前端开发可另开终端执行 <code>npm --prefix apps/web run dev</code>。<a href="../README.md">可选配置与完整命令</a></p>
+        </div>
+        <div>
+          <h3>跟读代码</h3>
+          <ol><li>导入 TXT，录入一条划线，回顾时用原句里的词找它。</li><li>点开材料核对正文，输入 <code>「这段值得回看」记下来</code> 并到「笔记」核对。</li><li>从 <code>Review.tsx</code> 的 <code>start</code> 跟到 <code>main.py</code> 的 <code>create_run</code>、<code>run_worker</code>，再读 <code>Review.run</code>。</li></ol>
+          <h3>运行测试与基准</h3>
+          <pre><code>python -m pip install -r requirements-dev.txt
+python -m pytest -q
+python -m evals.run_benchmark</code></pre>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer><div class="wrap"><span>依据仓库当前实现与 2026-11-16 验收记录整理</span><a href="#top">回到顶部 ↑</a></div></footer>
+
+  <script>
+    const comparison = '比较《雾港》和《纸船》里，离家的人怎样重新获得归属感？';
+    const submit = ['提交问题', '首页先建立议题，随后提交回顾请求。前端给这次发送分配 user_event_id，同一次重试可复用它。', 'POST /api/runs 带上问题、议题 ID 与用户事件 ID。', '../apps/web/src/Review.tsx'];
+    const publish = ['回传任务快照', 'worker 结束任务并写入结果。SSE 把 run 快照推给页面，前端按 revision 合并。点击具有有效位置的引用，再通过原文侧栏读取对应版本。', '可核对的材料与引用，或者材料不足说明。SSE 传输的是任务快照。', '../backend/app/main.py'];
+    const scenarios = [
+      {
+        label: 'Agent 补查', prompt: comparison,
+        steps: [submit,
+          ['路由与排队', '有模型且启用动态补查，比较意图命中 agent。API 固定本轮配置并保存任务。worker 领取任务和租约，运行 Review。', 'queued → running。', '../backend/app/main.py'],
+          ['分别找两本书', '识别出两本书后，每本分别找笔记；缺笔记时查相关材料。某一边没有可核对材料时，回传已找到的一边和限制说明。', '按书归属的证据列表。', '../backend/app/agent.py'],
+          ['模型决定是否补查', 'reason 把证据短编号、问题和版本化 Skill 交给模型。apply 执行允许的搜索或读取，读正文需从本轮已见到的段落 ID 出发；有新材料可回到下一轮。', '更新证据，保存引用级检查点，或请求用户澄清。', '../backend/app/agent.py'],
+          ['核验后收束', '服务端复核来源、引用 ID、直接引文和两书覆盖。校验失败最多修复一次；预算用尽时，可回传已经核验的材料。', 'answer、citations 与 evidence，或 limitation。', '../backend/app/agent.py'], publish]
+      },
+      {
+        label: '固定 RAG', prompt: comparison,
+        steps: [submit,
+          ['走固定 RAG 路径', '这里演示有模型且关闭 AGENT_LOOP 的同一请求。API 将匹配到的 agent 模式降为 rag。', 'worker 按固定规则准备回答。', '../backend/app/main.py'],
+          ['程序提前取证', '先按两个书名各取材料。在有足够材料且未从检查点恢复时，对最先三条候选中带段落 ID 的记录扩读相邻原文。', '由程序安排的一批候选证据。', '../backend/app/agent.py'],
+          ['模型直接作答', 'RAG 强制回答模式。模型收到问题和证据并返回结构化答案；必要时可在调用预算内修复格式和引用一次。', '引用通过的回答，或可核验材料与限制说明。', '../backend/app/agent.py'], publish]
+      },
+      {
+        label: '仅搜索', prompt: comparison,
+        steps: [submit,
+          ['无模型也能回顾', '这里演示同一个问题在没有配置模型时的行为。意图路由仍记录任务，选中 search，worker 按本地规则收集材料。', '运行方式为 search。', '../backend/app/intent.py'],
+          ['返回可核查材料', '程序识别出两本书，优先读取各自笔记，必要时搜索对应书籍范围。数据层按所有者、书籍和可见性约束查询，默认可用关键词。', 'evidence 列表，可点击查看原文。', '../backend/app/retrieval.py'], publish]
+      },
+      {
+        label: '中断恢复', prompt: `${comparison}（模拟取到证据后重启进程）`,
+        steps: [
+          ['完成一次读取', 'worker 在实际执行期间持有租约。图在节点边界保存证据引用、检索哈希、预算计数和剩余时间。', 'review_checkpoints 已落库。', '../backend/app/agent.py'],
+          ['重启并接管', '进程意外中断后，原任务仍在库里。运行租约过期后，新 worker 领取同一个 run，并获得新 lease_token。', '新租约持有者可读写检查点。', '../backend/app/run_store.py'],
+          ['重读有效材料', '按当前的所有者、可见性、版本和哈希重新读取。被删除、排除或已更新的引用会被剔除，并继承已消耗的预算。', '恢复后的证据只包含当前可用材料。', '../backend/app/agent.py'],
+          ['继续执行与结束', '从已完成节点的边界继续。完成时核对当前租约与证据，旧 worker 返回的过期结果不能覆盖新结果。', '结果或限制说明写回同一个 run。', '../backend/app/run_store.py']]
+      },
+      {
+        label: '保存重试', prompt: '「下次回顾时，先找两边各一条证据」记下来',
+        steps: [submit,
+          ['识别明确保存命令', '带引号的保存命令在当前议题中触发受控写入。代码为本次操作生成稳定 ID，格式是 run_id + ":1"。', 'DataStore.save_note 接到笔记、议题和 operation_id。', '../backend/app/agent.py'],
+          ['在事务里写入', '同一事务保存笔记、关联与回执。这里模拟事务刚提交，返回回执之前发生超时。', '写入已经生效，调用方暂时无法确认。', '../backend/app/store.py'],
+          ['用相同 ID 重试', 'Review 捕获超时并用原 operation_id 再请求。数据层核对输入一致后返回已存在的笔记。', '同一笔记 ID，只保存一条。', '../tests/test_api_acceptance.py'],
+          ['凭回执确认保存', 'worker 记录笔记 ID 和版本，前端收到 completed 快照后展示结果。', 'receipt.note_id 和 receipt.version。', '../backend/app/agent.py']]
+      }
+    ];
+
+    const elements = Object.fromEntries([
+      'walk-interactive', 'scenarios', 'scenario-prompt', 'step-list', 'step-progress',
+      'step-heading', 'step-detail', 'step-output', 'step-source', 'step-prev', 'step-next'
+    ].map(id => [id, document.getElementById(id)]));
+    let scenarioIndex = 0;
+    let stepIndex = 0;
+
+    function showStep(index) {
+      const scenario = scenarios[scenarioIndex];
+      stepIndex = Math.max(0, Math.min(index, scenario.steps.length - 1));
+      const [heading, detail, output, source] = scenario.steps[stepIndex];
+      elements['step-progress'].textContent = `步骤 ${stepIndex + 1} / ${scenario.steps.length}`;
+      elements['step-heading'].textContent = heading;
+      elements['step-detail'].textContent = detail;
+      elements['step-output'].textContent = output;
+      elements['step-source'].textContent = `查看 ${source.split('/').at(-1)}`;
+      elements['step-source'].setAttribute('href', source);
+      elements['step-prev'].disabled = stepIndex === 0;
+      elements['step-next'].disabled = stepIndex === scenario.steps.length - 1;
+      Array.from(elements['step-list'].querySelectorAll('button')).forEach((button, position) => {
+        if (position === stepIndex) button.setAttribute('aria-current', 'step');
+        else button.removeAttribute('aria-current');
+      });
+    }
+
+    function showScenario(index) {
+      scenarioIndex = index;
+      const scenario = scenarios[index];
+      elements['scenario-prompt'].textContent = scenario.prompt;
+      Array.from(elements.scenarios.children).forEach((button, position) => {
+        button.setAttribute('aria-pressed', String(position === index));
+      });
+      const steps = scenario.steps.map(([heading], position) => {
+        const item = document.createElement('li');
+        const button = document.createElement('button');
+        const number = document.createElement('span');
+        number.textContent = String(position + 1).padStart(2, '0');
+        button.type = 'button';
+        button.append(number, heading);
+        button.addEventListener('click', () => showStep(position));
+        item.append(button);
+        return item;
+      });
+      elements['step-list'].replaceChildren(...steps);
+      showStep(0);
+    }
+
+    for (const [index, scenario] of scenarios.entries()) {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.textContent = scenario.label;
+      button.addEventListener('click', () => showScenario(index));
+      elements.scenarios.append(button);
+    }
+    elements['step-prev'].addEventListener('click', () => showStep(stepIndex - 1));
+    elements['step-next'].addEventListener('click', () => showStep(stepIndex + 1));
+    showScenario(0);
+    elements['walk-interactive'].hidden = false;
+  </script>
+</body>
+</html>

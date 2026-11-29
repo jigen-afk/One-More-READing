@@ -1,0 +1,27 @@
+% !TeX program = xelatex
+\documentclass[UTF8,11pt,a4paper,fontset=fandol]{ctexart}
+\usepackage[margin=2cm]{geometry}
+\usepackage{enumitem}
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+
+\begin{document}
+
+\section*{项目经历}
+
+% 将以下项目条目复制到现有简历的项目经历一栏。
+\textbf{回读（Reading Agent）} \quad 个人阅读回顾与跨书问答\par
+\smallskip
+\textbf{技术栈}\quad Python、FastAPI、LangGraph、SQLAlchemy、PostgreSQL / pgvector、React / TypeScript\par
+\smallskip
+为解决电子书正文与划线分散、问答难以回溯原文的问题，开发本地阅读应用，支持资料导入、跨书问答、原文回看与笔记保存。
+
+\begin{itemize}[leftmargin=1.5em,topsep=0.4em,itemsep=0.35em,parsep=0pt]
+  \item \textbf{混合检索与原文定位}\quad 用 RRF 融合中文关键词与 BGE 向量的召回排名，按正文版本和 Unicode 字符偏移定位原文。开发集中 42/42 道有资料题找齐标注证据，6/6 道无资料题未误召回。
+  \item \textbf{Agent 编排与引用校验}\quad 用 LangGraph 编排按需补查与澄清，以短编号绑定证据，在服务端校验引用和引文。开发基准中，Agent 给出有效引用的回答从 4/10 提升至 10/10。固定 RAG 与 Agent 在 12 道冻结题上均通过三轮自动验收。
+  \item \textbf{故障恢复与幂等写入}\quad 持久化节点检查点，重启后恢复任务并复核证据版本与可见性。以稳定操作 ID 在同一事务内写入笔记和回执，验证 PostgreSQL 并发提交和重启重放同一操作时只写入一条笔记。
+  \item \textbf{数据接入}\quad 解析 EPUB/TXT 并接入微信读书，按来源 ID 去重，以接口返回的总数发现并补拉遗漏的想法。通过真实接口在隔离库同步 66 本书的 1,172 条划线与想法。
+\end{itemize}
+
+\end{document}

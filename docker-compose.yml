@@ -1,0 +1,18 @@
+services:
+  db:
+    image: pgvector/pgvector:pg17
+    environment:
+      POSTGRES_DB: reading
+      POSTGRES_USER: reading
+      POSTGRES_PASSWORD: reading_local_dev
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - reading_db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U reading -d reading"]
+      interval: 2s
+      timeout: 3s
+      retries: 20
+volumes:
+  reading_db:
