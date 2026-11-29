@@ -28,7 +28,7 @@ python -m uvicorn backend.app.main:app --host 127.0.0.1 --port 8000
 - 公开书目默认使用 [Open Library](https://openlibrary.org/dev/docs/api/search)，无需密钥。设置 `BRAVE_SEARCH_API_KEY` 后改用 [Brave 网页搜索](https://api-dashboard.search.brave.com/app/documentation/web-search/get-started)。`PUBLIC_WEB_SEARCH=0` 关闭这一路。配置微信读书并设 `EXTERNAL_SEARCH=1` 可额外返回该来源的公开书目和热门划线片段。
 - 可选配置 `TYPESAFE_API_KEY` 和 `JEV_MODEL` 以使用 [TypeSafe Jev](https://docs.typesafe.ai/introduction/quickstart) 判断尚不明确的回顾意图。启用后，分类服务会收到这次提问的一部分，用于选择回顾方式。置信度不足或服务不可用时使用本地规则。联网条件和写入授权由应用代码决定。
 - 本地向量检索使用 `requirements-embedding.txt`、已下载的 Sentence Transformers 模型目录 `EMBEDDING_MODEL_PATH` 及对应 `EMBEDDING_VERSION`。索引在后台补建，默认启用无密钥的关键词检索。
-- PostgreSQL 路径使用 `docker compose up -d db`，然后将 `DATABASE_URL` 设置为 `postgresql+psycopg://reading:reading_local_dev@127.0.0.1:5432/reading`，再运行迁移。该用户名和密码用于 Compose 创建的本地数据库。
+- PostgreSQL 路径使用 `docker compose up -d db`，然后设置 `DATABASE_URL` ，再运行迁移。该用户名和密码用于 Compose 创建的本地数据库。
 
 ### 验收与维护
 
